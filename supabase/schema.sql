@@ -236,9 +236,9 @@ create or replace function admin_reset_draw(p_admin text) returns void
 language plpgsql security definer set search_path = public as $$
 begin
   perform check_admin(p_admin);
-  delete from bought;
-  delete from assignments;
-  update people set drawn = false;
+  delete from bought where true;
+  delete from assignments where true;
+  update people set drawn = false where true;
 end $$;
 
 grant execute on function
